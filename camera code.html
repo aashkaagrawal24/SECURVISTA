@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>SecureVista | Camera Network Control</title>
+  <meta name="description" content="SecureVista Camera Network — Manage live surveillance feeds, camera health, and detection events across your facility."/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="shared.css" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-fixed": "#3b0900", "inverse-primary": "#b12d00", "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#920703", "on-primary-fixed-variant": "#872000",
+            "surface-dim": "#131313", "secondary-container": "#920703", "surface-container-lowest": "#0e0e0e",
+            "surface-container-high": "#2a2a2a", "tertiary-fixed-dim": "#c8c6c6",
+            "secondary-fixed-dim": "#ffb4a8", "surface-variant": "#353534", "background": "#131313",
+            "outline-variant": "#5d4038", "on-surface": "#e5e2e1", "on-tertiary-fixed-variant": "#474747",
+            "inverse-on-surface": "#313030", "on-error": "#690005", "error": "#ffb4ab",
+            "surface-container": "#201f1f", "tertiary-fixed": "#e4e2e1", "secondary-fixed": "#ffdad4",
+            "outline": "#ad887e", "on-error-container": "#ffdad6", "surface-container-highest": "#353534",
+            "surface-container-low": "#1c1b1b", "primary-fixed-dim": "#ffb5a0",
+            "on-tertiary-container": "#2a2a2a", "secondary": "#ffb4a8", "on-tertiary-fixed": "#1b1c1c",
+            "on-secondary": "#690000", "surface-tint": "#ffb5a0", "on-surface-variant": "#e7bdb2",
+            "primary-container": "#ff5625", "on-primary": "#601400", "surface-bright": "#393939",
+            "surface": "#131313", "on-secondary-fixed": "#410000", "on-background": "#e5e2e1",
+            "on-tertiary": "#303030", "tertiary-container": "#929090", "on-primary-container": "#541100",
+            "tertiary": "#c8c6c6", "primary": "#ffb5a0", "on-secondary-container": "#ff9a8a",
+            "inverse-surface": "#e5e2e1", "primary-fixed": "#ffdbd1"
+          },
+          fontFamily: { "headline": ["Space Grotesk"], "body": ["Inter"], "label": ["Inter"] },
+          borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface font-body antialiased overflow-x-hidden">
+
+<!-- TopNavBar -->
+<nav class="sv-topnav">
+  <div class="flex items-center gap-4 lg:gap-8">
+    <button id="sv-hamburger" class="sv-hamburger lg:hidden">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a href="codelandingpg.html" class="sv-topnav-logo">
+      <span class="sv-topnav-logo-text">SecureVista</span>
+    </a>
+    <div class="sv-topnav-links">
+      <a class="sv-topnav-link" href="dashboard code.html">Dashboard</a>
+      <a class="sv-topnav-link" href="threat.html">Threat Intelligence</a>
+      <a class="sv-topnav-link active" href="camera code.html">Camera Network</a>
+      <a class="sv-topnav-link" href="code.html">AI Config</a>
+    </div>
+  </div>
+  <div class="sv-topnav-actions">
+    <span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer hidden sm:inline">notifications</span>
+    <span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer hidden sm:inline">settings</span>
+    <div class="sv-topnav-avatar">
+      <img alt="Security Officer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGagXNxwReKO5rVS-4EL71zS8N8h3Bl-wLWdzDJFS-_54nwAPsqY-LkecsykARaqrVBY41fSQoOJhqhK5SUenezFXnRgWneTHT8pSGklQ_gLaHXVvkJ-NaybGH2Bq-ekTw9IJzp4Fju_Lg6r17SgG35vN4WpIz0sUOmEGlhrJtVDJEiEAwVHq7NHe8CrGB9zQFtl3fiYzVOPXTh7NSypuxdA2FWwubXU1iaDLV16RUKvOV4rDwr-34FoWdS19tApYh0vvAfScAFiyy"/>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Overlay -->
+<div id="sv-overlay" class="sv-overlay"></div>
+
+<!-- Sidebar -->
+<aside id="sv-sidebar" class="sv-sidebar custom-scrollbar">
+  <div class="sv-sidebar-header">
+    <div class="sv-sidebar-header-icon">
+      <span class="material-symbols-outlined text-[#FF4500]" style="font-variation-settings: 'FILL' 1;">security</span>
+    </div>
+    <div>
+      <h3 class="sv-sidebar-header-title">SecureVista SOC</h3>
+      <p class="sv-sidebar-header-sub">Terminal Alpha-9</p>
+    </div>
+  </div>
+  <nav class="sv-sidebar-nav">
+    <a class="sv-nav-item" href="dashboard code.html" data-page="dashboard code.html">
+      <span class="material-symbols-outlined">grid_view</span><span>Dashboard</span>
+    </a>
+    <a class="sv-nav-item" href="threat.html" data-page="threat.html">
+      <span class="material-symbols-outlined">security</span><span>Threats</span>
+    </a>
+    <a class="sv-nav-item active" href="camera code.html" data-page="camera code.html">
+      <span class="material-symbols-outlined">videocam</span><span>Camera Network</span>
+    </a>
+    <a class="sv-nav-item" href="code.html" data-page="code.html">
+      <span class="material-symbols-outlined">settings_suggest</span><span>AI Config</span>
+    </a>
+    <a class="sv-nav-item" href="#">
+      <span class="material-symbols-outlined">inventory_2</span><span>Archives</span>
+    </a>
+    <a class="sv-nav-item" href="#">
+      <span class="material-symbols-outlined">contact_support</span><span>Support</span>
+    </a>
+  </nav>
+  <div class="sv-sidebar-footer">
+    <button class="sv-sidebar-emergency" data-sv-action="lockdown">
+      <span class="material-symbols-outlined text-sm">emergency_home</span>
+      EMERGENCY LOCKDOWN
+    </button>
+    <a class="sv-nav-item" href="codelandingpg.html">
+      <span class="material-symbols-outlined">logout</span><span>Logout</span>
+    </a>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="sv-main">
+  <div class="max-w-[1600px] mx-auto">
+    <!-- Page Header -->
+    <div class="mb-8 flex flex-col sm:flex-row justify-between sm:items-end gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-headline font-bold tracking-tighter text-on-surface mb-2">Camera Network Control</h1>
+        <p class="text-on-surface-variant font-body text-sm flex items-center gap-2">
+          <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+          Neural Engine Active: Processing 25 Concurrent Streams
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <button class="px-4 py-2 border border-outline-variant/40 text-sm font-headline tracking-tighter hover:bg-surface-bright transition-all rounded" data-sv-action="export">EXPORT LOGS</button>
+        <button class="px-4 py-2 bg-primary-container text-on-primary-fixed text-sm font-headline font-bold tracking-tighter hover:shadow-[0_0_15px_rgba(255,86,37,0.4)] transition-all rounded" data-sv-action="reboot">SYSTEM REBOOT</button>
+      </div>
+    </div>
+
+    <!-- Top Metrics Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+      <div class="bg-surface-container-low p-4 sm:p-5 rounded-lg border-l-4 border-primary shadow-lg">
+        <div class="text-on-surface-variant/60 text-xs font-headline uppercase tracking-widest mb-1">Active Cameras</div>
+        <div class="flex items-end justify-between">
+          <span class="text-2xl sm:text-3xl font-headline font-bold text-on-surface">24</span>
+          <span class="text-xs text-primary bg-primary/10 px-2 py-1 rounded">ONLINE</span>
+        </div>
+      </div>
+      <div class="bg-surface-container-low p-4 sm:p-5 rounded-lg border-l-4 border-error shadow-lg">
+        <div class="text-on-surface-variant/60 text-xs font-headline uppercase tracking-widest mb-1">Offline Cameras</div>
+        <div class="flex items-end justify-between">
+          <span class="text-2xl sm:text-3xl font-headline font-bold text-error">1</span>
+          <span class="text-xs text-error bg-error/10 px-2 py-1 rounded">CRITICAL</span>
+        </div>
+      </div>
+      <div class="bg-surface-container-low p-4 sm:p-5 rounded-lg border-l-4 border-secondary shadow-lg">
+        <div class="text-on-surface-variant/60 text-xs font-headline uppercase tracking-widest mb-1">Detection Events</div>
+        <div class="flex items-end justify-between">
+          <span class="text-2xl sm:text-3xl font-headline font-bold text-on-surface">312</span>
+          <span class="text-xs text-secondary bg-secondary/10 px-2 py-1 rounded">+12% HR</span>
+        </div>
+      </div>
+      <div class="bg-surface-container-low p-4 sm:p-5 rounded-lg border-l-4 border-primary-fixed-dim shadow-lg">
+        <div class="text-on-surface-variant/60 text-xs font-headline uppercase tracking-widest mb-1">Network Latency</div>
+        <div class="flex items-end justify-between">
+          <span class="text-2xl sm:text-3xl font-headline font-bold text-on-surface">28 ms</span>
+          <span class="text-xs text-primary-fixed-dim bg-primary-fixed-dim/10 px-2 py-1 rounded">STABLE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-6">
+      <!-- Left Column: Feeds and Events -->
+      <div class="flex-1 space-y-6">
+        <!-- Camera Grid Section -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- CAM-01 -->
+          <div class="group relative bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10">
+            <img class="w-full aspect-video object-cover opacity-80 group-hover:opacity-100 transition-opacity" alt="Main Entrance camera feed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_CXKzsL0bUAsz-1rb_zl5llxOAKJp5sGVboh9RyWJz-eOrekFV_Pbd9kDtEMwnSNYZZkFmkE0ZMbx55cKfavw61JCiyGqknXTeGCHlxNF1BJNDqtKiPjjF40rf1WpQMMBIvhAJ476MxxO8a07_EtaR4ntCAWqulXA51N8t_GBOWZCoc0kmd-H6WKPAJq-pU_oWVjfhAQ7BNeuKrDqoh9_iPB42_Z1UZ93TiGT7hczCto7qdVf757N_bCYRxtI_jxt_tLGs2flwZ2U"/>
+            <div class="absolute inset-0 pointer-events-none border-2 border-primary/20 m-4 hidden group-hover:block">
+              <div class="absolute top-0 left-0 bg-primary/80 text-[10px] text-on-primary px-1 font-mono">PERSON DETECTED | 0.94</div>
+            </div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-mono border border-white/10 uppercase">CAM-01 Main Entrance</span>
+              <span class="bg-error/80 px-2 py-1 rounded text-[10px] font-mono text-white animate-pulse uppercase">LIVE</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <div class="flex gap-2">
+                <button class="w-8 h-8 rounded bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-primary/20"><span class="material-symbols-outlined text-sm">videocam</span></button>
+                <button class="w-8 h-8 rounded bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-primary/20"><span class="material-symbols-outlined text-sm">settings</span></button>
+              </div>
+              <span class="text-[10px] font-mono text-on-surface-variant/60">FPS: 30 | 1080P</span>
+            </div>
+          </div>
+          <!-- CAM-02 -->
+          <div class="group relative bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10">
+            <img class="w-full aspect-video object-cover opacity-80 group-hover:opacity-100 transition-opacity" alt="Terminal Lobby camera feed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfZfIKd0sl6VAEfyx83MfsyY3lKhph06b_2iMCq0ynoX2ijRUvHI1DeLIBQ-y8WKcArBLmtnER2-2FgJl-HebzY-5pVWkotNsxOu-amOXl4l0pv8jaHbhVq1F14EWL6eklmoB4Ac-L6lFSesl8OOiYdssJstaMz1NBJTb4Cdkj-qFleoNFR4c_nPYORKSlEjXZdiw7esn6ZlJ7jU8TFCjjZ_RGkbGyBQR5Pv_AfGnY87LsNROpvVk1rLDuvCJudMX-ubqCDzM5pGgY"/>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-mono border border-white/10 uppercase">CAM-02 Terminal Lobby</span>
+              <span class="bg-primary/80 px-2 py-1 rounded text-[10px] font-mono text-black uppercase">LIVE</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <div class="flex gap-2">
+                <button class="w-8 h-8 rounded bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-primary/20"><span class="material-symbols-outlined text-sm">videocam</span></button>
+                <button class="w-8 h-8 rounded bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-primary/20"><span class="material-symbols-outlined text-sm">settings</span></button>
+              </div>
+              <span class="text-[10px] font-mono text-on-surface-variant/60">FPS: 30 | 1080P</span>
+            </div>
+          </div>
+          <!-- CAM-03 -->
+          <div class="group relative bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10">
+            <img class="w-full aspect-video object-cover opacity-80 group-hover:opacity-100 transition-opacity" alt="Parking Area camera feed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmqh7X8zlFifN97hXx2lAVmsHQ7l0gpAASA9-4_JJjtocGcs2zTxSx3ZW2RMEi45GJ2m8PdzN3RKGDeOk09yA4LELY7XF4mgtV5oxwRmPW5KKILlgJXh1FZT14oPnbfagDK_HRoa5hQ9fGGSrOaPoSCS-YEMujq3twsTr__1wAgOJyB6kQVwuSJTuegeW2-yVJaWkd0rIzQSh20GjksN2M1eij2NAYOGtzmynHL2lGRL3ZMWDbTKJai8ZS6dQbvgdhfFWftsxZ5T3a"/>
+            <div class="absolute inset-0 pointer-events-none border-2 border-secondary/20 m-12 hidden group-hover:block">
+              <div class="absolute top-0 left-0 bg-secondary/80 text-[10px] text-black px-1 font-mono">VEHICLE DETECTED | 0.91</div>
+            </div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-mono border border-white/10 uppercase">CAM-03 Parking Area</span>
+              <span class="bg-primary/80 px-2 py-1 rounded text-[10px] font-mono text-black uppercase">LIVE</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <div class="flex gap-2">
+                <button class="w-8 h-8 rounded bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-primary/20"><span class="material-symbols-outlined text-sm">videocam</span></button>
+                <button class="w-8 h-8 rounded bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-primary/20"><span class="material-symbols-outlined text-sm">settings</span></button>
+              </div>
+              <span class="text-[10px] font-mono text-on-surface-variant/60">FPS: 30 | 1080P</span>
+            </div>
+          </div>
+          <!-- CAM-04 -->
+          <div class="group relative bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10">
+            <img class="w-full aspect-video object-cover opacity-80 group-hover:opacity-100 transition-opacity" alt="Storage Wing camera feed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzMpLdV4Wuq8LuKObRyVruXtzIxnfxbo-GW7nGQbrYVUV5J0yzdDTdNy2tPjv_AWJtGJ0LibZ-Ds_74g0KZojnm9izVYpiG2MqBpKX6c0QQ6fa65V2T2QODERGSCA7tTWapf13-Uyatmgr_LiegLIcSFTMMVXP8n9GgMaI2os4PCwkzKtqpjqydxlx-nIPaO21axZewkep_0Jv-pdxbG0orBFVNpPMTDw8jaLtsdvV2NYLoEJcB21U6AOy2UYK-6AT2e34twbXubN3"/>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[10px] font-mono border border-white/10 uppercase">CAM-04 Storage Wing</span>
+              <span class="bg-primary/80 px-2 py-1 rounded text-[10px] font-mono text-black uppercase">LIVE</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <div class="flex gap-2">
+                <button class="w-8 h-8 rounded bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-primary/20"><span class="material-symbols-outlined text-sm">videocam</span></button>
+                <button class="w-8 h-8 rounded bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-primary/20"><span class="material-symbols-outlined text-sm">settings</span></button>
+              </div>
+              <span class="text-[10px] font-mono text-on-surface-variant/60">FPS: 30 | 1080P</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detection Events Feed -->
+        <div class="bg-surface-container rounded-lg p-4 sm:p-6 border border-outline-variant/10">
+          <h2 class="font-headline font-bold text-lg mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">history</span>
+            Recent Detection Events
+          </h2>
+          <div class="space-y-3 sm:space-y-4">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded bg-surface-container-low hover:bg-surface-bright transition-colors border-l-2 border-primary gap-2">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined">person</span>
+                </div>
+                <div>
+                  <div class="font-headline font-medium text-sm">Unidentified Person Detected</div>
+                  <div class="text-xs text-on-surface-variant/60">Main Entrance • CAM-01</div>
+                </div>
+              </div>
+              <div class="text-left sm:text-right ml-14 sm:ml-0">
+                <div class="text-xs font-mono text-primary">14:23:05</div>
+                <div class="text-[10px] text-on-surface-variant/60 uppercase">Confidence 94%</div>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded bg-surface-container-low hover:bg-surface-bright transition-colors border-l-2 border-secondary gap-2">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded bg-secondary/10 flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined">directions_car</span>
+                </div>
+                <div>
+                  <div class="font-headline font-medium text-sm">Vehicle Perimeter Breach</div>
+                  <div class="text-xs text-on-surface-variant/60">Parking Area • CAM-03</div>
+                </div>
+              </div>
+              <div class="text-left sm:text-right ml-14 sm:ml-0">
+                <div class="text-xs font-mono text-secondary">14:18:22</div>
+                <div class="text-[10px] text-on-surface-variant/60 uppercase">Confidence 91%</div>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded bg-surface-container-low hover:bg-surface-bright transition-colors border-l-2 border-outline-variant/30 gap-2">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-on-surface-variant/60">
+                  <span class="material-symbols-outlined">inventory</span>
+                </div>
+                <div>
+                  <div class="font-headline font-medium text-sm">Object Displaced</div>
+                  <div class="text-xs text-on-surface-variant/60">Storage Wing • CAM-04</div>
+                </div>
+              </div>
+              <div class="text-left sm:text-right ml-14 sm:ml-0">
+                <div class="text-xs font-mono text-on-surface-variant/60">13:55:10</div>
+                <div class="text-[10px] text-on-surface-variant/60 uppercase">Confidence 82%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Sidebar Panels -->
+      <div class="w-full lg:w-80 space-y-6">
+        <!-- Camera Health Panel -->
+        <div class="glass-panel p-5 sm:p-6 rounded-lg border border-outline-variant/10 shadow-xl">
+          <h3 class="font-headline font-bold text-sm uppercase tracking-widest text-primary mb-6">Camera Health (CAM-01)</h3>
+          <div class="space-y-5 sm:space-y-6">
+            <div>
+              <div class="flex justify-between text-xs mb-2">
+                <span class="text-on-surface-variant/60">Connectivity</span>
+                <span class="text-primary">99.2%</span>
+              </div>
+              <div class="h-1 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-primary w-[99.2%]"></div>
+              </div>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-on-surface-variant/60">Stream Quality</span>
+              <span class="font-headline text-on-surface">HD (1080p)</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-on-surface-variant/60">Frame Rate</span>
+              <span class="font-headline text-on-surface">30 FPS</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-2">
+                <span class="text-on-surface-variant/60">Storage Status</span>
+                <span class="text-on-surface">78%</span>
+              </div>
+              <div class="h-1 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-[#FF4500]/60 w-[78%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Network Map Panel -->
+        <div class="bg-surface-container rounded-lg border border-outline-variant/10 overflow-hidden">
+          <div class="p-4 border-b border-outline-variant/10 flex justify-between items-center">
+            <span class="font-headline font-bold text-xs uppercase tracking-widest">Facility Map</span>
+            <span class="text-[10px] text-on-surface-variant/60">Floor 01</span>
+          </div>
+          <div class="relative aspect-square bg-surface-container-lowest">
+            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ff5625_1px,transparent_1px)] [background-size:20px_20px]"></div>
+            <div class="absolute inset-8 border border-outline-variant/20 rounded-sm">
+              <div class="absolute top-0 left-0 w-1/3 h-1/2 border-r border-b border-outline-variant/20"></div>
+              <div class="absolute bottom-0 right-0 w-1/2 h-1/3 border-t border-l border-outline-variant/20"></div>
+              <div class="absolute top-2 left-2 flex flex-col items-center">
+                <span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                <span class="text-[8px] font-mono mt-1 text-primary">C01</span>
+              </div>
+              <div class="absolute top-1/2 left-1/4 flex flex-col items-center">
+                <span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                <span class="text-[8px] font-mono mt-1 text-primary">C02</span>
+              </div>
+              <div class="absolute bottom-1/4 right-4 flex flex-col items-center">
+                <span class="material-symbols-outlined text-secondary text-lg animate-pulse" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                <span class="text-[8px] font-mono mt-1 text-secondary">C03</span>
+              </div>
+              <div class="absolute top-4 right-8 flex flex-col items-center">
+                <span class="material-symbols-outlined text-error text-lg" style="font-variation-settings: 'FILL' 1;">error</span>
+                <span class="text-[8px] font-mono mt-1 text-error">OFFLINE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="bg-surface-container-high p-4 rounded-lg border border-outline-variant/10">
+          <div class="grid grid-cols-2 gap-2">
+            <button class="flex flex-col items-center justify-center p-3 rounded bg-surface-container hover:bg-surface-bright transition-all border border-outline-variant/20 group">
+              <span class="material-symbols-outlined text-primary mb-1 group-hover:scale-110 transition-transform">visibility</span>
+              <span class="text-[10px] uppercase font-bold tracking-tighter">View Live</span>
+            </button>
+            <button class="flex flex-col items-center justify-center p-3 rounded bg-surface-container hover:bg-surface-bright transition-all border border-outline-variant/20 group">
+              <span class="material-symbols-outlined text-on-surface-variant/60 mb-1 group-hover:scale-110 transition-transform">restart_alt</span>
+              <span class="text-[10px] uppercase font-bold tracking-tighter">Restart</span>
+            </button>
+            <button class="flex flex-col items-center justify-center p-3 rounded bg-surface-container hover:bg-surface-bright transition-all border border-outline-variant/20 group">
+              <span class="material-symbols-outlined text-on-surface-variant/60 mb-1 group-hover:scale-110 transition-transform">tune</span>
+              <span class="text-[10px] uppercase font-bold tracking-tighter">Sensitivity</span>
+            </button>
+            <button class="flex flex-col items-center justify-center p-3 rounded bg-surface-container hover:bg-surface-bright transition-all border border-outline-variant/20 group">
+              <span class="material-symbols-outlined text-error mb-1 group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+              <span class="text-[10px] uppercase font-bold tracking-tighter">Rec On</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Mobile Bottom Nav -->
+<nav class="sv-bottom-nav">
+  <a class="sv-bottom-nav-item" href="dashboard code.html" data-page="dashboard code.html">
+    <span class="material-symbols-outlined">grid_view</span><span>Dashboard</span>
+  </a>
+  <a class="sv-bottom-nav-item" href="threat.html" data-page="threat.html">
+    <span class="material-symbols-outlined">security</span><span>Threats</span>
+  </a>
+  <a class="sv-bottom-nav-item active" href="camera code.html" data-page="camera code.html">
+    <span class="material-symbols-outlined">videocam</span><span>Cameras</span>
+  </a>
+  <a class="sv-bottom-nav-item" href="code.html" data-page="code.html">
+    <span class="material-symbols-outlined">settings_suggest</span><span>Config</span>
+  </a>
+</nav>
+
+<script src="shared.js"></script>
+</body>
+</html>

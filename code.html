@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>SecureVista | AI Configuration Dashboard</title>
+  <meta name="description" content="SecureVista AI Configuration — Fine-tune neural detection models, sensor sensitivity, and emergency protocols."/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="shared.css" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-fixed": "#3b0900", "inverse-primary": "#b12d00", "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#920703", "on-primary-fixed-variant": "#872000",
+            "surface-dim": "#131313", "secondary-container": "#920703", "surface-container-lowest": "#0e0e0e",
+            "surface-container-high": "#2a2a2a", "tertiary-fixed-dim": "#c8c6c6",
+            "secondary-fixed-dim": "#ffb4a8", "surface-variant": "#353534", "background": "#131313",
+            "outline-variant": "#5d4038", "on-surface": "#e5e2e1", "on-tertiary-fixed-variant": "#474747",
+            "inverse-on-surface": "#313030", "on-error": "#690005", "error": "#ffb4ab",
+            "surface-container": "#201f1f", "tertiary-fixed": "#e4e2e1", "secondary-fixed": "#ffdad4",
+            "outline": "#ad887e", "on-error-container": "#ffdad6", "surface-container-highest": "#353534",
+            "surface-container-low": "#1c1b1b", "primary-fixed-dim": "#ffb5a0",
+            "on-tertiary-container": "#2a2a2a", "secondary": "#ffb4a8", "on-tertiary-fixed": "#1b1c1c",
+            "on-secondary": "#690000", "surface-tint": "#ffb5a0", "on-surface-variant": "#e7bdb2",
+            "primary-container": "#ff5625", "on-primary": "#601400", "surface-bright": "#393939",
+            "surface": "#131313", "on-secondary-fixed": "#410000", "on-background": "#e5e2e1",
+            "on-tertiary": "#303030", "tertiary-container": "#929090", "on-primary-container": "#541100",
+            "tertiary": "#c8c6c6", "primary": "#ffb5a0", "on-secondary-container": "#ff9a8a",
+            "inverse-surface": "#e5e2e1", "primary-fixed": "#ffdbd1"
+          },
+          fontFamily: { "headline": ["Space Grotesk"], "body": ["Inter"], "label": ["Inter"] },
+          borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface font-body antialiased overflow-x-hidden">
+
+<!-- TopNavBar -->
+<nav class="sv-topnav">
+  <div class="flex items-center gap-4 lg:gap-8">
+    <button id="sv-hamburger" class="sv-hamburger lg:hidden">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a href="codelandingpg.html" class="sv-topnav-logo">
+      <span class="sv-topnav-logo-text">SecureVista</span>
+    </a>
+    <div class="sv-topnav-links">
+      <a class="sv-topnav-link" href="dashboard code.html">Dashboard</a>
+      <a class="sv-topnav-link" href="threat.html">Threat Intelligence</a>
+      <a class="sv-topnav-link" href="camera code.html">Camera Network</a>
+      <a class="sv-topnav-link active" href="code.html">AI Config</a>
+    </div>
+  </div>
+  <div class="sv-topnav-actions">
+    <span class="material-symbols-outlined text-[#E7BDB2] hover:text-[#FF4500] transition-all cursor-pointer hidden sm:inline">notifications</span>
+    <span class="material-symbols-outlined text-[#E7BDB2] hover:text-[#FF4500] transition-all cursor-pointer hidden sm:inline">settings</span>
+    <div class="sv-topnav-avatar">
+      <img alt="Chief Security Officer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdLM9PZDJjjlCmUhn4vtXwHkidxHqctUkwqL4LS_6GkIUswwGIj4HgcfzoIC1dkgieG1jbydLymSB0muiv9A7tHEc8P45_qJSXjNWlfWPpysiexxeCCqoaTa2NXGzauEemlj6ENUYx4Eg1JXJAIbL_6gDm5bRlIJA21FmdnGuu9T-10XItahiyy8Bke_WGsB743xJ-93I7neVALiTSC5Hn9ppLdM_Ok4Tvx8dI-5sB5__EnCEEiYY7jsuLxWJBPHWOLk_j-xsOTnVR"/>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Overlay -->
+<div id="sv-overlay" class="sv-overlay"></div>
+
+<!-- Sidebar -->
+<aside id="sv-sidebar" class="sv-sidebar custom-scrollbar">
+  <div class="sv-sidebar-header">
+    <div class="sv-sidebar-header-icon">
+      <span class="material-symbols-outlined text-[#FF4500]" style="font-variation-settings: 'FILL' 1;">security</span>
+    </div>
+    <div>
+      <h3 class="sv-sidebar-header-title">SecureVista SOC</h3>
+      <p class="sv-sidebar-header-sub">Terminal Alpha-9</p>
+    </div>
+  </div>
+  <nav class="sv-sidebar-nav">
+    <a class="sv-nav-item" href="dashboard code.html" data-page="dashboard code.html">
+      <span class="material-symbols-outlined">grid_view</span><span>Dashboard</span>
+    </a>
+    <a class="sv-nav-item" href="threat.html" data-page="threat.html">
+      <span class="material-symbols-outlined">security</span><span>Threats</span>
+    </a>
+    <a class="sv-nav-item" href="camera code.html" data-page="camera code.html">
+      <span class="material-symbols-outlined">videocam</span><span>Camera Network</span>
+    </a>
+    <a class="sv-nav-item active" href="code.html" data-page="code.html">
+      <span class="material-symbols-outlined">settings_suggest</span><span>AI Config</span>
+    </a>
+    <a class="sv-nav-item" href="#">
+      <span class="material-symbols-outlined">inventory_2</span><span>Archives</span>
+    </a>
+    <a class="sv-nav-item" href="#">
+      <span class="material-symbols-outlined">contact_support</span><span>Support</span>
+    </a>
+  </nav>
+  <div class="sv-sidebar-footer">
+    <button class="sv-sidebar-emergency" data-sv-action="lockdown">
+      <span class="material-symbols-outlined text-sm">emergency_home</span>
+      EMERGENCY LOCKDOWN
+    </button>
+    <a class="sv-nav-item" href="codelandingpg.html">
+      <span class="material-symbols-outlined">logout</span><span>Logout</span>
+    </a>
+  </div>
+</aside>
+
+<!-- Main Content Canvas -->
+<main class="sv-main">
+  <header class="mb-8 sm:mb-10 flex flex-col sm:flex-row justify-between sm:items-end gap-4">
+    <div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-headline tracking-tighter text-on-surface uppercase">AI Configuration</h1>
+      <p class="text-on-surface-variant font-body text-sm mt-2 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        CORE NEURAL ENGINE v4.2 // SECTOR 7G STABILITY: 99.98%
+      </p>
+      <p class="text-[10px] font-mono text-on-surface-variant/40 mt-1 uppercase tracking-widest">AI Model v2.4</p>
+    </div>
+    <div class="flex gap-3 sm:gap-4">
+      <button class="px-4 sm:px-6 py-2 bg-surface-container-high text-[#FFB5A0] font-headline font-bold text-xs tracking-widest uppercase border border-outline-variant/30 hover:bg-surface-bright transition-all" data-sv-action="export">
+        Export Config
+      </button>
+      <button class="px-4 sm:px-6 py-2 bg-primary-container text-on-primary-fixed font-headline font-bold text-xs tracking-widest uppercase hover:shadow-[0_0_20px_rgba(255,181,160,0.3)] transition-all" data-sv-action="commit">
+        Commit Changes
+      </button>
+    </div>
+  </header>
+
+  <!-- Bento Grid Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Live Surveillance Preview -->
+    <div class="lg:col-span-12 glass-card rounded-xl overflow-hidden mb-2 sm:mb-6 flex flex-col md:flex-row relative">
+      <div class="flex-1 relative aspect-video md:aspect-auto h-[250px] sm:h-[350px] md:h-[400px] overflow-hidden group">
+        <div class="absolute inset-0 bg-[#000]/40 z-10"></div>
+        <img alt="Surveillance Feed" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTlH36S6X7tjwEgksc7Leqtz7eCQjuBsdTy4DBbA6e8QLYBMi11SB0R7BlA4CxScTknuDzWI1nzvHNLWqvZNeLcBCI7uAhaaIye4raa-3EVFDoAiNEblZH0_MgngAah_Pd-rgQRS7AqrTFN5E_Sxd6-grC2npdaHsDYQEA_paCM8vSu21GPxc8PnBCsc52F5dLZuyEevLFHnLj44qiTvsqtIxxm65JurHfT6tweqrCu1qhFZ88prSESAFY1YOo1mHiTTT5Ggub_8zX"/>
+        <!-- AI Detection Overlays -->
+        <div class="absolute inset-0 z-20 pointer-events-none p-6 sm:p-12">
+          <div class="absolute top-[20%] left-[30%] w-24 sm:w-32 h-36 sm:h-48 bounding-box hidden sm:block">
+            <div class="absolute -top-4 left-0 bounding-box-label">IDENTIFIED: H_SUB_04</div>
+          </div>
+          <div class="absolute bottom-[25%] right-[20%] w-32 sm:w-40 h-44 sm:h-56 bounding-box border-[#FF4500] hidden sm:block">
+            <div class="absolute -top-4 left-0 bounding-box-label bg-[#FF4500]">ANOMALY: UNKNOWN_OBJ</div>
+          </div>
+          <!-- HUD Accents -->
+          <div class="absolute top-4 left-4 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-l-2 border-primary/40"></div>
+          <div class="absolute top-4 right-4 w-8 sm:w-12 h-8 sm:h-12 border-t-2 border-r-2 border-primary/40"></div>
+          <div class="absolute bottom-4 left-4 w-8 sm:w-12 h-8 sm:h-12 border-b-2 border-l-2 border-primary/40"></div>
+          <div class="absolute bottom-4 right-4 w-8 sm:w-12 h-8 sm:h-12 border-b-2 border-r-2 border-primary/40"></div>
+          <div class="scanline"></div>
+        </div>
+        <!-- Label -->
+        <div class="absolute top-4 sm:top-6 left-4 sm:left-6 z-30 flex items-center gap-3">
+          <div class="flex items-center gap-2 bg-on-secondary px-3 py-1 rounded-sm">
+            <span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+            <span class="text-[10px] font-bold tracking-[0.2em] text-white uppercase font-headline">Live Rec // Cam_07</span>
+          </div>
+        </div>
+      </div>
+      <!-- Metadata Panel -->
+      <div class="w-full md:w-72 lg:w-80 bg-surface-container-highest/60 backdrop-blur-md p-4 sm:p-6 border-t md:border-t-0 md:border-l border-outline-variant/20 flex flex-col justify-between">
+        <div>
+          <h4 class="text-xs font-headline font-bold tracking-widest text-primary uppercase mb-1">Real-Time Metrics</h4>
+          <p class="text-[9px] font-mono text-on-surface-variant/40 uppercase tracking-tighter mb-4">Active Cameras: 24</p>
+          <div class="space-y-5 sm:space-y-6">
+            <div>
+              <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">People Count</p>
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl sm:text-4xl font-headline font-black text-on-surface">42</span>
+                <span class="text-[10px] text-primary/60 font-mono">SCANNING...</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Threat Score</p>
+              <div class="flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-lg sm:text-xl font-headline font-bold text-[#FF4500]">LOW // 12%</span>
+                  <span class="material-symbols-outlined text-sm text-[#FF4500]">verified_user</span>
+                </div>
+                <div class="h-1 w-full bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-[#FF4500]" style="width: 12%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 sm:mt-8">
+          <a href="camera code.html" class="block w-full py-3 bg-primary-container text-on-primary-fixed font-headline font-bold text-[10px] tracking-[0.2em] uppercase hover:bg-primary transition-all text-center">
+            View Network Log
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neural Node Visualization -->
+    <div class="lg:col-span-8 glass-card rounded-xl p-4 sm:p-8 min-h-[400px] sm:min-h-[580px] flex flex-col relative overflow-hidden group">
+      <div class="absolute inset-0 heatmap-grid opacity-30 pointer-events-none"></div>
+      <div class="scanline"></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-[#920703]/5 to-transparent pointer-events-none"></div>
+      <div class="flex flex-col sm:flex-row justify-between items-start mb-4 sm:mb-6 z-10 gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-headline font-bold tracking-tight text-primary uppercase">Pattern Analytics</h3>
+          <span class="text-[9px] font-mono text-on-surface-variant/50 uppercase opacity-60">Detection Accuracy: 98.6%</span>
+          <p class="text-xs text-on-surface-variant opacity-70 uppercase tracking-widest">BEHAVIORAL PREDICTION MODEL</p>
+        </div>
+        <div class="text-left sm:text-right">
+          <div class="text-2xl sm:text-3xl font-headline font-bold text-[#FF4500]">8.2 TF/s</div>
+          <div class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Throughput Velocity</div>
+        </div>
+      </div>
+      <!-- Labels Section -->
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-6 mb-6 sm:mb-8 z-10 border-b border-outline-variant/10 pb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-bold text-primary tracking-widest uppercase">ANOMALY CONFIDENCE:</span>
+          <span class="text-[10px] font-mono font-bold text-white bg-[#920703] px-2 py-0.5 rounded">98.4%</span>
+        </div>
+        <div class="flex items-center gap-2 sm:border-l sm:border-outline-variant/20 sm:pl-6">
+          <span class="text-[10px] font-bold text-primary tracking-widest uppercase">CROWD DENSITY:</span>
+          <span class="text-[10px] font-mono text-on-surface-variant">NOMINAL_FLOW</span>
+        </div>
+      </div>
+      <div class="flex-1 flex flex-col lg:flex-row gap-6 sm:gap-8 relative z-10">
+        <!-- Central Neural Sphere -->
+        <div class="flex-1 relative flex items-center justify-center min-h-[200px] sm:min-h-[280px]">
+          <div class="w-48 sm:w-80 h-48 sm:h-80 relative flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border border-primary/20 animate-[spin_20s_linear_infinite]"></div>
+            <div class="absolute inset-8 sm:inset-12 rounded-full border-2 border-dashed border-outline-variant/30 animate-[spin_30s_linear_infinite]"></div>
+            <div class="absolute top-6 sm:top-10 left-6 sm:left-10 w-3 sm:w-4 h-3 sm:h-4 rounded-full bg-[#ff3d00] blur-sm anomaly-pulse"></div>
+            <div class="absolute bottom-12 sm:bottom-20 right-6 sm:right-10 w-4 sm:w-6 h-4 sm:h-6 rounded-full bg-[#ff7a18] blur-md anomaly-pulse" style="animation-delay: 0.5s"></div>
+            <div class="absolute top-1/2 left-1/4 w-2 sm:w-3 h-2 sm:h-3 rounded-full bg-[#ff3d00] blur-sm anomaly-pulse" style="animation-delay: 1.2s"></div>
+            <div class="relative w-28 sm:w-48 h-28 sm:h-48 rounded-full bg-surface-container-lowest border border-primary/40 flex items-center justify-center neural-glow">
+              <span class="material-symbols-outlined text-4xl sm:text-6xl text-primary" style="font-variation-settings: 'FILL' 1;">hub</span>
+            </div>
+            <div class="absolute top-0 right-0 glass-card px-2 sm:px-3 py-1 sm:py-2 rounded-lg border border-primary/20 hidden sm:block">
+              <p class="text-[10px] font-bold text-primary">NODE_DELTA_9</p>
+              <p class="text-[8px] text-on-surface-variant">SYNC: 14ms</p>
+            </div>
+          </div>
+        </div>
+        <!-- Anomaly Detection Graph -->
+        <div class="w-full lg:w-48 flex flex-row lg:flex-col justify-center gap-4">
+          <div class="bg-surface-container-lowest/40 border border-outline-variant/10 rounded-lg p-3 sm:p-4 flex-1 lg:flex-none">
+            <p class="text-[10px] font-bold text-on-surface-variant uppercase mb-3">Anomaly History</p>
+            <div class="h-24 sm:h-32 flex items-end gap-1 px-1">
+              <div class="w-full bg-primary/20 h-[30%] rounded-t-sm"></div>
+              <div class="w-full bg-primary/20 h-[45%] rounded-t-sm"></div>
+              <div class="w-full bg-primary/20 h-[35%] rounded-t-sm"></div>
+              <div class="w-full bg-gradient-to-t from-[#ff3d00] to-[#ff7a18] h-[90%] rounded-t-sm shadow-[0_0_10px_#ff3d00]"></div>
+              <div class="w-full bg-primary/20 h-[25%] rounded-t-sm"></div>
+              <div class="w-full bg-primary/20 h-[40%] rounded-t-sm"></div>
+              <div class="w-full bg-primary/20 h-[30%] rounded-t-sm"></div>
+              <div class="w-full bg-gradient-to-t from-[#ff3d00] to-[#ff7a18] h-[75%] rounded-t-sm shadow-[0_0_10px_#ff3d00]"></div>
+              <div class="w-full bg-primary/20 h-[20%] rounded-t-sm"></div>
+            </div>
+            <div class="mt-2 flex justify-between text-[8px] text-on-surface-variant/60 font-mono">
+              <span>-10M</span><span>NOW</span>
+            </div>
+          </div>
+          <div class="bg-[#920703]/10 border border-[#920703]/30 rounded-lg p-3 flex-1 lg:flex-none">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-bold text-[#FF4500]">ALERT FEED</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FF4500] animate-pulse"></span>
+            </div>
+            <p class="text-[9px] text-on-surface-variant leading-tight">Spatial deviation in Perimeter 4 detected. Signature match: Humanoid (0.94)</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8 z-10">
+        <div class="p-3 sm:p-4 bg-surface-container-lowest/50 rounded-lg border border-outline-variant/10">
+          <p class="text-[10px] text-on-surface-variant uppercase mb-1">Inference Latency</p>
+          <p class="text-lg sm:text-xl font-headline font-bold text-primary">42ms</p>
+        </div>
+        <div class="p-3 sm:p-4 bg-surface-container-lowest/50 rounded-lg border border-outline-variant/10">
+          <p class="text-[10px] text-on-surface-variant uppercase mb-1">Packet Loss</p>
+          <p class="text-lg sm:text-xl font-headline font-bold text-[#FF4500]">0.001%</p>
+        </div>
+        <div class="p-3 sm:p-4 bg-surface-container-lowest/50 rounded-lg border border-outline-variant/10">
+          <p class="text-[10px] text-on-surface-variant uppercase mb-1">Active Clusters</p>
+          <p class="text-lg sm:text-xl font-headline font-bold text-primary">128</p>
+        </div>
+        <div class="p-3 sm:p-4 bg-surface-container-lowest/50 rounded-lg border border-outline-variant/10">
+          <p class="text-[10px] text-on-surface-variant uppercase mb-1">Threat Score</p>
+          <p class="text-lg sm:text-xl font-headline font-bold text-[#FF4500]">LOW</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sensor Sensitivity (Side Column) -->
+    <div class="lg:col-span-4 flex flex-col gap-6">
+      <div class="glass-card rounded-xl p-5 sm:p-6">
+        <h3 class="text-base sm:text-lg font-headline font-bold tracking-tight text-primary mb-6">Sensor Sensitivity</h3>
+        <div class="space-y-6 sm:space-y-8">
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-headline uppercase tracking-widest mb-2">
+              <span class="text-on-surface-variant">Motion Detection</span>
+              <span class="text-primary">85%</span>
+            </div>
+            <div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+              <div class="h-full bg-primary" style="width: 85%"></div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-headline uppercase tracking-widest mb-2">
+              <span class="text-on-surface-variant">Audio Anomaly</span>
+              <span class="text-[#FF4500]">42%</span>
+            </div>
+            <div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+              <div class="h-full bg-[#FF4500]" style="width: 42%"></div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-headline uppercase tracking-widest mb-2">
+              <span class="text-on-surface-variant">Thermal Movement</span>
+              <span class="text-primary">60%</span>
+            </div>
+            <div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+              <div class="h-full bg-primary" style="width: 60%"></div>
+            </div>
+          </div>
+        </div>
+        <button class="w-full mt-6 sm:mt-8 py-3 border border-outline-variant/40 rounded-lg flex items-center justify-center gap-2 text-[10px] font-headline font-bold tracking-[0.2em] uppercase hover:bg-surface-bright hover:border-primary/50 transition-all text-primary" data-sv-action="recalibrate">
+          <span class="material-symbols-outlined text-sm">restart_alt</span>
+          Recalibrate Sensors
+        </button>
+      </div>
+
+      <!-- Emergency Protocols -->
+      <div class="bg-secondary-container/10 border border-secondary-container/30 rounded-xl p-5 sm:p-6 neural-glow">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+          <h3 class="text-base sm:text-lg font-headline font-bold tracking-tight text-secondary-fixed-dim">Emergency Protocols</h3>
+        </div>
+        <div class="space-y-3 sm:space-y-4">
+          <button class="w-full p-4 sm:p-5 rounded-lg bg-secondary-container text-on-secondary-fixed font-headline font-black text-sm sm:text-base text-left flex justify-between items-center group hover:bg-on-secondary-fixed-variant transition-all shadow-2xl shadow-error/40" data-sv-action="lockdown">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-xl animate-pulse">warning</span>
+              PRIORITY 1: FULL LOCKDOWN
+            </span>
+            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+          </button>
+          <button class="w-full p-3 sm:p-4 rounded-lg border border-secondary-container/40 text-secondary-fixed-dim font-headline font-bold text-xs text-left flex items-center gap-3 hover:bg-secondary-container/20 transition-all uppercase tracking-widest">
+            <span class="material-symbols-outlined text-sm">exit_to_app</span>
+            Auto Evacuation Trigger
+          </button>
+          <button class="w-full p-3 sm:p-4 rounded-lg border border-secondary-container/40 text-secondary-fixed-dim font-headline font-bold text-xs text-left flex items-center gap-3 hover:bg-secondary-container/20 transition-all uppercase tracking-widest">
+            <span class="material-symbols-outlined text-sm">group</span>
+            Alert Security Teams
+          </button>
+          <button class="w-full p-3 sm:p-4 rounded-lg border border-secondary-container/40 text-secondary-fixed-dim font-headline font-bold text-xs text-left flex items-center gap-3 hover:bg-secondary-container/20 transition-all uppercase tracking-widest">
+            <span class="material-symbols-outlined text-sm">campaign</span>
+            Broadcast Emergency Signal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Hooks -->
+    <div class="lg:col-span-12 glass-card rounded-xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-12">
+      <div class="lg:col-span-1">
+        <h3 class="text-base sm:text-lg font-headline font-bold tracking-tight text-primary">Notification Hooks</h3>
+        <p class="text-sm text-on-surface-variant mt-2 opacity-80">Configure external integration endpoints and fallback protocols for autonomous alerts.</p>
+        <div class="mt-6 sm:mt-8 space-y-4">
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant/10">
+            <span class="material-symbols-outlined text-primary">terminal</span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">CLI Integration</p>
+              <p class="text-[10px] text-on-surface-variant opacity-60">CONNECTED // v2.4.1</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low border border-outline-variant/10">
+            <span class="material-symbols-outlined text-[#FF4500]">cell_tower</span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">GSM Fallback</p>
+              <p class="text-[10px] text-[#FF4500]">STANDBY</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        <div class="space-y-4">
+          <div class="space-y-1">
+            <label class="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant">Webhook Endpoint</label>
+            <input class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded px-4 py-3 text-sm font-mono focus:ring-1 focus:ring-primary focus:border-primary transition-all text-primary" placeholder="https://api.securevista.soc/v1/hooks" type="text"/>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant">Authentication Token</label>
+            <input class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded px-4 py-3 text-sm font-mono focus:ring-1 focus:ring-primary focus:border-primary transition-all text-primary" type="password" value="••••••••••••••••"/>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="space-y-1">
+            <label class="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant">Payload Format</label>
+            <select class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded px-4 py-3 text-sm font-headline focus:ring-1 focus:ring-primary focus:border-primary transition-all text-primary">
+              <option>JSON_SECURE_ENCRYPTED</option>
+              <option>PLAINTEXT_LEGACY</option>
+              <option>XML_ENTERPRISE</option>
+            </select>
+          </div>
+          <div class="pt-3 sm:pt-5">
+            <button class="w-full py-3 bg-surface-container-high text-on-surface-variant border border-outline-variant/40 rounded-lg text-xs font-headline font-bold uppercase tracking-widest hover:text-primary hover:border-primary transition-all" data-sv-action="test-connection">
+              Test Connection
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Desktop Status Bar -->
+<footer class="sv-status-bar">
+  <div class="flex items-center gap-2 text-[#E7BDB2] opacity-50 text-[10px] uppercase tracking-widest cursor-pointer hover:opacity-100 transition-opacity">
+    <span class="material-symbols-outlined text-xs text-[#FF4500]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+    System Heartbeat
+  </div>
+  <div class="flex items-center gap-2 text-[#FF4500] font-bold text-[10px] uppercase tracking-widest cursor-pointer">
+    <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">shield</span>
+    Threat Level: Low
+  </div>
+  <div class="flex items-center gap-2 text-[#E7BDB2] opacity-50 text-[10px] uppercase tracking-widest cursor-pointer hover:opacity-100 transition-opacity">
+    <span class="material-symbols-outlined text-xs">timer</span>
+    Uptime: 99.9%
+  </div>
+  <div class="flex items-center gap-2 text-[#E7BDB2] opacity-50 text-[10px] uppercase tracking-widest cursor-pointer hover:opacity-100 transition-opacity">
+    <span class="material-symbols-outlined text-xs">emergency</span>
+    Critical Alerts (0)
+  </div>
+</footer>
+
+<!-- Mobile Bottom Nav -->
+<nav class="sv-bottom-nav">
+  <a class="sv-bottom-nav-item" href="dashboard code.html" data-page="dashboard code.html">
+    <span class="material-symbols-outlined">grid_view</span><span>Dashboard</span>
+  </a>
+  <a class="sv-bottom-nav-item" href="threat.html" data-page="threat.html">
+    <span class="material-symbols-outlined">security</span><span>Threats</span>
+  </a>
+  <a class="sv-bottom-nav-item" href="camera code.html" data-page="camera code.html">
+    <span class="material-symbols-outlined">videocam</span><span>Cameras</span>
+  </a>
+  <a class="sv-bottom-nav-item active" href="code.html" data-page="code.html">
+    <span class="material-symbols-outlined">settings_suggest</span><span>Config</span>
+  </a>
+</nav>
+
+<script src="shared.js"></script>
+</body>
+</html>
